@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .master-table {
+    font-family: Arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .master-table td, .master-table th {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+
+  /* Main Header Style */
+  .main-header th {
+    background-color: #2c3e50;
+    color: white;
+    text-align: left;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  /* Category Sub-header Style */
+  .category-header {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Complexity Column Colors */
+  .time-col { background-color: #fdf2e9; color: #c0392b; font-family: monospace; }
+  .space-col { background-color: #f4f6f7; color: #2980b9; font-family: monospace; }
+  .notes-col { font-style: italic; color: #555; }
+  
+  /* Row Hover */
+  .master-table tr:hover {background-color: #f5f5f5;}
+  
+  /* Legend Box */
+  .legend-box {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #ecf0f1;
+      border-left: 5px solid #3498db;
+      font-family: Arial, sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<table class="master-table">
+  <thead>
+  <tr class="main-header">
+    <th>Data Structure / Category</th>
+    <th>Operation / Algorithm</th>
+    <th>Time Complexity</th>
+    <th>Space Complexity</th>
+    <th>Notes</th>
+  </tr>
+  </thead>
+  <tbody>
+  
+  <tr><td colspan="5" class="category-header">Arrays & Basic Sorting/Searching</td></tr>
+  <tr>
+    <td rowspan="5" style="font-weight:bold;">Array</td>
+    <td>Traversal</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Iterating through all elements</td>
+  </tr>
+  <tr>
+    <td>Insertion (end)</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Amortized if resizing not needed</td>
+  </tr>
+  <tr>
+    <td>Insertion (middle/start)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Elements shift</td>
+  </tr>
+  <tr>
+    <td>Deletion (end)</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Deletion (middle/start)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Elements shift</td>
+  </tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Searching</td>
+    <td>Linear Search</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Binary Search</td>
+    <td class="time-col">O(log n)</td>
+    <td class="space-col">O(1) (iterative)</td>
+    <td class="notes-col">O(log n) if recursive</td>
+  </tr>
+  <tr>
+    <td rowspan="3" style="font-weight:bold;">Sorting</td>
+    <td>Bubble Sort</td>
+    <td class="time-col">O(n²)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">In-place sorting</td>
+  </tr>
+  <tr>
+    <td>Insertion Sort</td>
+    <td class="time-col">O(n²)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">In-place</td>
+  </tr>
+  <tr>
+    <td>Selection Sort</td>
+    <td class="time-col">O(n²)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">In-place</td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">Merging</td>
+    <td>Merging two sorted arrays</td>
+    <td class="time-col">O(n + m)</td>
+    <td class="space-col">O(n + m)</td>
+    <td class="notes-col">Additional array for merged result</td>
+  </tr>
+
+  <tr><td colspan="5" class="category-header">Linked Lists</td></tr>
+  <tr>
+    <td rowspan="7" style="font-weight:bold;">Singly Linked List</td>
+    <td>Traversal</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Insertion (start)</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Insertion (end)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Without tail pointer</td>
+  </tr>
+  <tr>
+    <td>Insertion (middle)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Need to traverse</td>
+  </tr>
+  <tr>
+    <td>Deletion (start)</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Deletion (end)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Need to traverse</td>
+  </tr>
+  <tr>
+    <td>Deletion (middle)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">Doubly Linked List</td>
+    <td>All operations</td>
+    <td class="time-col">Same as singly</td>
+    <td class="space-col">O(1) extra per node</td>
+    <td class="notes-col">Extra prev pointer</td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">Circular Linked List</td>
+    <td>Operations similar to singly</td>
+    <td class="time-col">Same as singly</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">Tail points to head</td>
+  </tr>
+
+  <tr><td colspan="5" class="category-header">Stacks & Queues</td></tr>
+  <tr>
+    <td rowspan="4" style="font-weight:bold;">Stack (Array)</td>
+    <td>Push</td>
+    <td class="time-col">O(1) amortized</td>
+    <td class="space-col">O(n) total</td>
+    <td class="notes-col">May need resizing</td>
+  </tr>
+  <tr>
+    <td>Pop</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Peek/Top</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Traversal</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Stack (Linked List)</td>
+    <td>Push</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1) per node</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Pop</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Queue (Array)</td>
+    <td>Enqueue</td>
+    <td class="time-col">O(1) amortized</td>
+    <td class="space-col">O(n) total</td>
+    <td class="notes-col">Circular queue avoids shifting</td>
+  </tr>
+  <tr>
+    <td>Dequeue</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Queue (Linked List)</td>
+    <td>Enqueue</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1) per node</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Dequeue</td>
+    <td class="time-col">O(1)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Priority Queue (Heap)</td>
+    <td>Insert</td>
+    <td class="time-col">O(log n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Extract Min/Max</td>
+    <td class="time-col">O(log n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">Deque (Array)</td>
+    <td>Insert/Delete at ends</td>
+    <td class="time-col">O(1) amortized</td>
+    <td class="space-col">O(n) total</td>
+    <td class="notes-col"></td>
+  </tr>
+
+  <tr><td colspan="5" class="category-header">Trees & Recursion</td></tr>
+  <tr>
+    <td style="font-weight:bold;">Binary Tree</td>
+    <td>Traversal (In/Pre/Post)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(h) recursive</td>
+    <td class="notes-col">h = height, worst O(n) if skewed</td>
+  </tr>
+  <tr>
+    <td rowspan="3" style="font-weight:bold;">BST (Binary Search Tree)</td>
+    <td>Search</td>
+    <td class="time-col">O(h)</td>
+    <td class="space-col">O(1) iterative</td>
+    <td class="notes-col">h = height, O(log n) balanced</td>
+  </tr>
+  <tr>
+    <td>Insertion</td>
+    <td class="time-col">O(h)</td>
+    <td class="space-col">O(1) iterative</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Deletion</td>
+    <td class="time-col">O(h)</td>
+    <td class="space-col">O(1) iterative</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td rowspan="3" style="font-weight:bold;">Recursion Algorithms</td>
+    <td>Tower of Hanoi</td>
+    <td class="time-col">O(2ⁿ)</td>
+    <td class="space-col">O(n) recursive stack</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Merge Sort</td>
+    <td class="time-col">O(n log n)</td>
+    <td class="space-col">O(n)</td>
+    <td class="notes-col">Additional array for merging</td>
+  </tr>
+  <tr>
+    <td>Quick Sort</td>
+    <td class="time-col">O(n log n) avg</td>
+    <td class="space-col">O(log n) recursive stack</td>
+    <td class="notes-col">O(n²) worst case</td>
+  </tr>
+
+  <tr><td colspan="5" class="category-header">Heaps & Hashing</td></tr>
+  <tr>
+    <td rowspan="3" style="font-weight:bold;">Binary Heap</td>
+    <td>Insert</td>
+    <td class="time-col">O(log n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Delete (extract)</td>
+    <td class="time-col">O(log n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>HeapSort</td>
+    <td class="time-col">O(n log n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">In-place sorting</td>
+  </tr>
+  <tr>
+    <td rowspan="5" style="font-weight:bold;">Hash Table</td>
+    <td>Insert (chaining)</td>
+    <td class="time-col">O(1) avg</td>
+    <td class="space-col">O(n + m)</td>
+    <td class="notes-col">m = buckets</td>
+  </tr>
+  <tr>
+    <td>Search (chaining)</td>
+    <td class="time-col">O(1) avg</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col">O(n) worst if all in one bucket</td>
+  </tr>
+  <tr>
+    <td>Delete (chaining)</td>
+    <td class="time-col">O(1) avg</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Insert (probing)</td>
+    <td class="time-col">O(1) avg</td>
+    <td class="space-col">O(n)</td>
+    <td class="notes-col">O(n) worst when full</td>
+  </tr>
+  <tr>
+    <td>Search (probing)</td>
+    <td class="time-col">O(1) avg</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+
+  <tr><td colspan="5" class="category-header">Graphs</td></tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Graph (Adj. List)</td>
+    <td>BFS</td>
+    <td class="time-col">O(V + E)</td>
+    <td class="space-col">O(V)</td>
+    <td class="notes-col">Queue storage</td>
+  </tr>
+  <tr>
+    <td>DFS</td>
+    <td class="time-col">O(V + E)</td>
+    <td class="space-col">O(V) recursive stack</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td rowspan="3" style="font-weight:bold;">Shortest Path Algorithms</td>
+    <td>Dijkstra’s</td>
+    <td class="time-col">O((V+E) log V)</td>
+    <td class="space-col">O(V)</td>
+    <td class="notes-col">With heap</td>
+  </tr>
+  <tr>
+    <td>Bellman-Ford</td>
+    <td class="time-col">O(VE)</td>
+    <td class="space-col">O(V)</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td>Floyd-Warshall</td>
+    <td class="time-col">O(V³)</td>
+    <td class="space-col">O(V²)</td>
+    <td class="notes-col">Matrix storage</td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">Graph Misc.</td>
+    <td>Cycle detection (DFS)</td>
+    <td class="time-col">O(V + E)</td>
+    <td class="space-col">O(V)</td>
+    <td class="notes-col"></td>
+  </tr>
+
+  <tr><td colspan="5" class="category-header">Additional from Practicals</td></tr>
+  <tr>
+    <td rowspan="2" style="font-weight:bold;">Binary Tree Tasks</td>
+    <td>Find all root-to-leaf paths</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(h * paths)</td>
+    <td class="notes-col">Output size may be large</td>
+  </tr>
+  <tr>
+    <td>Lowest Common Ancestor (LCA)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(h) recursive</td>
+    <td class="notes-col"></td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">BST Tasks</td>
+    <td>Kth smallest/largest</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(h) recursive</td>
+    <td class="notes-col">Inorder traversal</td>
+  </tr>
+  <tr>
+    <td style="font-weight:bold;">Linked List Tasks</td>
+    <td>Detect/remove loop (Floyd)</td>
+    <td class="time-col">O(n)</td>
+    <td class="space-col">O(1)</td>
+    <td class="notes-col"></td>
+  </tr>
+  </tbody>
+</table>
+
+<div class="legend-box">
+  <strong>Key Notes:</strong>
+  <ul>
+      <li><b>n</b> = number of elements</li>
+      <li><b>V</b> = number of vertices</li>
+      <li><b>E</b> = number of edges</li>
+      <li><b>h</b> = height of tree (log n if balanced, n if skewed)</li>
+      <li><b>Avg</b> = average case, <b>Worst</b> = worst case</li>
+      <li><b>Space complexity</b> for data structures generally refers to <b>additional space</b> beyond the input storage.</li>
+  </ul>
+</div>
+
+</body>
+</html>
